@@ -1,0 +1,19 @@
+{
+  "title": "Exact Edge Count of τ_k-Maximal Graphs: Complete Resolution of Wang–Tian Conjecture 1 in Lean 4",
+  "description": "Complete machine-checked Lean 4 + Mathlib resolution of Conjecture 1 of Qinglin Wang and Yingzhi Tian (arXiv:2606.28198, June 2026), proving that every τ_k-maximal simple graph of order n >= 2k + 2 has exactly (k + 1)(n - 1) - 1 edges, and classifying all n >= 2 via a self-contained augmenting bridge-chain tree-packing theorem and Lorea (a, b)-sparsity matroid basis equicardinality.",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Sahay, Marisha"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "extremal graph theory",
+    "edge-disjoint spanning trees",
+    "sparsity matroids",
+    "formal verification"
+  ]
+}

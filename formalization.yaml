@@ -1,0 +1,255 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Edge Count of τ_k-Maximal Graphs: Complete Resolution of Wang–Tian Conjecture 1"
+  description: >-
+    Complete machine-checked Lean 4 resolution of Conjecture 1 of Qinglin Wang
+    and Yingzhi Tian (arXiv:2606.28198, June 2026) on τ_k-maximal graphs—finite
+    simple graphs containing no nontrivial subgraph (order >= 2) admitting
+    k + 1 pairwise edge-disjoint spanning trees, while adding any missing edge
+    creates such a subgraph. Wang and Tian proved |E(G)| <= (k + 1)(n - 1) - 1
+    for all k >= 1 and n >= 2k + 2, verified equality for k = 1 via edge-cut
+    induction, and conjectured that every τ_k-maximal graph of order
+    n >= 2k + 2 has exactly (k + 1)(n - 1) - 1 edges. We prove this conjecture
+    for all k >= 1 and n >= 2k + 2, and establish the complete classification
+    |E(G)| = min(C(n, 2), (k + 1)(n - 1) - 1) for all n >= 2 (showing G = K_n
+    for 2 <= n <= 2k + 1). The proof proceeds completely from first principles
+    in Lean 4 + Mathlib in three steps: (1) a self-contained augmenting
+    bridge-chain forest-exchange proof that every finite simple graph on
+    n >= 2 vertices with >= m(n - 1) edges contains a nontrivial subgraph
+    admitting m edge-disjoint spanning trees (Wang–Tian Corollary 2.2 without
+    invoking Nash-Williams' partition formulation); (2) exact equivalence
+    between having no nontrivial subgraph with k + 1 edge-disjoint spanning
+    trees and being (k + 1, k + 2)-sparse; and (3) a self-contained proof via
+    Circuit Elimination and basis exchange that maximal (a, b)-sparse simple
+    graphs in Lorea's matroidal regime (a >= 1, b <= 2a - 1) are equicardinal,
+    combined with an explicit (k + 1, k + 2)-tight construction attaining
+    (k + 1)(n - 1) - 1 edges for all n >= 2k + 2.
+  authors:
+    - "Marisha Sahay"
+  responsible_maintainers:
+    - "Marisha Sahay"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Complete resolution of Wang–Tian Conjecture 1 on the exact edge count of τ_k-maximal graphs via sparsity matroids (original proof and Lean 4 formalization)"
+    authors:
+      - "Marisha Sahay"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First presentation and complete machine-checked proof resolving
+      Conjecture 1 of Wang and Tian (arXiv:2606.28198) for all k >= 1 and
+      n >= 2k + 2 (Theorem 4, `TauMaximal.tau_maximal_edge_count`) together
+      with the complete classification for all n >= 2 (Theorem 5,
+      `TauMaximal.tau_maximal_edge_count_all`) and the exact equivalence
+      between τ̄(G) <= k and (k + 1, k + 2)-sparsity (Theorem 2,
+      `TauMaximal.tauBar_le_iff_sparse`). Theorems 1 and 3 are self-contained
+      proofs of supporting results from the cited literature (Wang–Tian
+      Corollary 2.2 and Lorea / Lee–Streinu sparsity-matroid basis
+      equicardinality). A June–November 2026 arXiv and web literature search
+      found no prior proof of Wang–Tian Conjecture 1 for general k >= 2.
+    author_endorsement: "participated"
+
+  - title: "Extremal graphs with no subgraph admitting k+1 edge-disjoint spanning trees"
+    authors:
+      - "Qinglin Wang"
+      - "Yingzhi Tian"
+    contributors:
+      - name: "Qinglin Wang"
+        role: "problem-proposer"
+      - name: "Yingzhi Tian"
+        role: "problem-proposer"
+    id: "arXiv:2606.28198"
+    type: "paper"
+    location: "https://arxiv.org/abs/2606.28198 (doi:10.48550/arXiv.2606.28198, June 2026)"
+    relationship: "background"
+    note: >-
+      Introduces τ_k-maximal graphs, proves the upper bound
+      |E(G)| <= (k + 1)(n - 1) - 1 (Theorem 3.1), proves Corollary 2.2 via
+      Nash-Williams/Tutte, constructs tight families via Harary graphs, proves
+      the k = 1 case (Theorem 3.8), and poses Conjecture 1 asserting
+      |E(G)| = (k + 1)(n - 1) - 1 for all k >= 1 and n >= 2k + 2.
+      Our Theorem 1 gives a self-contained augmenting-chain proof of their
+      Corollary 2.2; our Theorems 4 and 5 completely resolve Conjecture 1
+      for all k >= 1 and classify all n >= 2.
+    author_endorsement: "not-contacted"
+
+  - title: "On matroidal families"
+    authors:
+      - "Michel Lorea"
+    id: "doi:10.1016/0012-365X(79)90188-2"
+    type: "paper"
+    location: "Discrete Mathematics, 28(1):103-106, 1979"
+    relationship: "background"
+    note: >-
+      Establishes that (a, b)-sparse graphs form the independent sets of a
+      matroid for a >= 1 and 0 <= b <= 2a - 1. Our Theorem 3
+      (`TauMaximal.maximal_sparse_edge_count_eq`) gives a self-contained
+      Lean 4 proof of basis equicardinality in this exact regime via Circuit
+      Elimination and strong basis exchange.
+    author_endorsement: "n/a"
+
+  - title: "Pebble game algorithms and sparse graphs"
+    authors:
+      - "Audrey Lee"
+      - "Ileana Streinu"
+    id: "doi:10.1016/j.disc.2007.07.104"
+    type: "paper"
+    location: "Discrete Mathematics, 308(8):1425-1437, 2008"
+    relationship: "background"
+    note: >-
+      Modern exposition of (k, l)-sparse graphs, tight graphs, and the
+      matroidal threshold 0 <= l <= 2k - 1 used to connect τ_k-maximality to
+      (k + 1, k + 2)-sparsity.
+    author_endorsement: "not-contacted"
+
+  - title: "Edge-disjoint spanning trees of finite graphs"
+    authors:
+      - "C. St. J. A. Nash-Williams"
+    id: "doi:10.1112/jlms/s1-36.1.445"
+    type: "paper"
+    location: "Journal of the London Mathematical Society, s1-36(1):445-450, 1961"
+    relationship: "background"
+    note: >-
+      Classical spanning tree packing characterization (independently proved
+      by W. T. Tutte, J. London Math. Soc. 36:221-230, 1961). Our Theorem 1
+      proves the density threshold directly by augmenting bridge-chains in
+      forests without invoking the partition condition.
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C05"
+    - "05C35"
+    - "05B35"
+    - "05C70"
+
+status:
+  scope: >-
+    Complete, sorry-free formalization of all five theorems in Lean 4.35.0 +
+    Mathlib for arbitrary finite vertex types `V` (`[Fintype V]`). Theorems 1
+    and 3 establish the self-contained tree-packing density threshold and
+    (a, b)-sparsity matroid basis equicardinality; Theorem 2 proves exact
+    equivalence between τ̄(G) <= k and (k + 1, k + 2)-sparsity; Theorem 4
+    completely resolves Wang–Tian Conjecture 1 for all k >= 1 and
+    n >= 2k + 2; and Theorem 5 classifies exact edge counts for all k >= 1
+    and n >= 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "TauMaximal.exists_edge_disjoint_spanning_trees_of_edges"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "TauMaximal.tauBar_le_iff_sparse"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "TauMaximal.maximal_sparse_edge_count_eq"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "TauMaximal.tau_maximal_edge_count"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "TauMaximal.tau_maximal_edge_count_all"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Antigravity (Google DeepMind agentic coding assistant)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Human-directed problem selection, literature search, mathematical proof
+        discovery (connecting τ_k-maximality to Lorea's (k + 1, k + 2)-sparsity
+        matroid and designing the self-contained bridge-chain forest-exchange
+        proof), and modular Lean 4.35.0 + Mathlib formalization executed on a
+        12-core Ubuntu server.
+      cost:
+        wall_time: "< 1 hour"
+        hardware: "12-core x86_64 Ubuntu server (125 GiB RAM, CPU-only)"
+      prompting_notes: >-
+        Iterative proof design and Lean 4 formalization guided by the human
+        author, checked end-to-end with `lake build`, `#print axioms`,
+        and `lake comparator --paranoid`.
+  notes: >-
+    All five compared declarations were mechanically checked without `sorry`
+    or `native_decide` using Lean 4.35.0 and six independent kernel checkers
+    via `lake comparator --paranoid` (Lean default, Lean paranoid, lean4lean,
+    nanoda, con-leche, con-ron).
+
+fidelity:
+  divergences: >-
+    (1) In Wang and Tian (arXiv:2606.28198), τ̄(G) = max {τ(H) : H ⊆ G} ranges
+    over nontrivial subgraphs (|V(H)| >= 2), since a 1-vertex graph K_1 has no
+    edges and would otherwise satisfy τ(K_1) = ∞ (cf. their Lemma 2.1,
+    Corollary 2.2, and Section 1 observation that τ̄(K_n) <= k for
+    n <= 2k + 1). Our predicate `HasEdgeDisjointSpanningTrees G m` makes the
+    condition `2 <= S.card` explicit. (2) A subgraph H of G on vertex subset S
+    admits m pairwise edge-disjoint spanning trees iff there exist m pairwise
+    edge-disjoint trees `T : Fin m -> SimpleGraph S` whose edges all lie in G
+    (taking H = union of T_i gives the exact equivalence with arbitrary, not
+    necessarily induced, subgraphs). (3) `(a, b)`-sparsity is written without
+    `ℕ`-subtraction truncation as `inducedEdgeCount G S + b <= a * S.card` for
+    all `S : Finset V` with `2 <= S.card`, which is exact for all `a, b : ℕ`.
+    (4) In Theorems 4 and 5, `(k + 1) * (Fintype.card V - 1) - 1` never
+    underflows because `k >= 1` and `Fintype.card V >= 2` imply
+    `(k + 1) * (Fintype.card V - 1) >= 2`.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Mechanically verified with Lean 4.35.0 `lake build` (0 errors, 0 warnings),
+    `#print axioms` on all 5 declarations (strictly `[propext, Classical.choice,
+    Quot.sound]`), and `lake comparator --paranoid` passing all six independent
+    kernels (Lean default, Lean paranoid, lean4lean, nanoda, con-leche,
+    con-ron).
+
+alignment:
+  namespace: "TauMaximal"
+  statements:
+    - source: "Theorem 1 (Tree-Packing Density Theorem / Wang–Tian Corollary 2.2)"
+      lean: "TauMaximal.exists_edge_disjoint_spanning_trees_of_edges"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2 (Exact Equivalence: τ̄(G) <= k iff (k + 1, k + 2)-Sparse)"
+      lean: "TauMaximal.tauBar_le_iff_sparse"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3 (Equicardinality of Maximal (a, b)-Sparse Graphs, Lorea Regime)"
+      lean: "TauMaximal.maximal_sparse_edge_count_eq"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 4 (Complete Resolution of Wang–Tian Conjecture 1 for all k >= 1, n >= 2k + 2)"
+      lean: "TauMaximal.tau_maximal_edge_count"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 5 (Complete Classification of τ_k-Maximal Edge Counts for all k >= 1, n >= 2)"
+      lean: "TauMaximal.tau_maximal_edge_count_all"
+      module: "Solution"
+      status: "proved"
