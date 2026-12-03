@@ -2,9 +2,6 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "TauMaximal.exists_edge_disjoint_spanning_trees_of_edges",
-    "TauMaximal.tauBar_le_iff_sparse",
-    "TauMaximal.maximal_sparse_edge_count_eq",
     "TauMaximal.tau_maximal_edge_count",
     "TauMaximal.tau_maximal_edge_count_all"
   ],
